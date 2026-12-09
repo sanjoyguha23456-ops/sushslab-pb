@@ -8,4 +8,4 @@ RUN wget https://github.com/pocketbase/pocketbase/releases/download/v0.23.0/pock
 
 EXPOSE 8090
 
-CMD ["sh", "-c", "if [ -n \"$PB_SUPERUSER_EMAIL\" ]; then ./pocketbase superuser upsert \"$PB_SUPERUSER_EMAIL\" \"$PB_SUPERUSER_PASSWORD\" || true; fi; ./pocketbase serve --http=0.0.0.0:8090 --dir=/data/pb_data"]
+CMD ["sh", "-c", "if [ -n \"$PB_SUPERUSER_EMAIL\" ]; then ./pocketbase superuser upsert --dir=/data/pb_data \"$PB_SUPERUSER_EMAIL\" \"$PB_SUPERUSER_PASSWORD\" || true; fi; ./pocketbase serve --http=0.0.0.0:8090 --dir=/data/pb_data"]
